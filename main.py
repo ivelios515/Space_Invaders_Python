@@ -22,4 +22,4 @@ import Screens.app_screen as ap
 
 root = ap.AppScreen()
 
-root.mainloop()
+root.run()

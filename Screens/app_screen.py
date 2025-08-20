@@ -10,9 +10,9 @@ class AppScreen(tk.Tk):
         self.bg = "black"
         self.fg = "white"
 
-        self.text_title_size = 45
-        self.text_title_font = "Papyrus"
-        self.text_button_size = 25
+        self.text_title_size = int(self.width / 20)
+        self.text_font = "Papyrus"
+        self.text_button_size = int(self.width / 40)
         self.text_normal_size = 20
 
         self.frames = {}
@@ -25,6 +25,7 @@ class AppScreen(tk.Tk):
             frame = F(parent=self)
             self.frames[page_name] = frame
 
+        self.update()
         self.show_frame("WelcomeScreen")
 
     def show_frame(self, name):
@@ -46,4 +47,4 @@ class AppScreen(tk.Tk):
 
 
     def run(self):
-        self.root.mainloop()
+        self.mainloop()
