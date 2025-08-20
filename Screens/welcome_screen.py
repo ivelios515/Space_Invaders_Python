@@ -6,11 +6,9 @@ class WelcomeScreen(tk.Frame):
         self.pack_propagate(False)
         self.name = self
 
-        self.grid_configuration()
-
         # Add canvas for buttons
         self.canvas = tk.Canvas(self, width=parent.width, height=parent.height, bg=parent.bg, highlightbackground="black")
-        self.canvas.grid(row=0,column=0, rowspan=4, sticky="s")
+        self.canvas.grid(row=0,column=0, sticky="s")
 
         # Add screen title
         self.canvas.create_text(parent.width/2, parent.text_title_size*2, text="Welcome to Space Invaders",
@@ -41,15 +39,6 @@ class WelcomeScreen(tk.Frame):
 
         # Give time to generate window, then update button size.
         self.after(50,self.update_button_size)
-
-    # Configure the grid to specific size
-    def grid_configuration(self):
-        self.grid_rowconfigure(0, weight=1) # Title
-        self.grid_rowconfigure(1, weight=1)
-        self.grid_rowconfigure(2, weight=2) # Buttons
-        self.grid_rowconfigure(3, weight=1)
-
-        self.grid_columnconfigure(0, weight=1)
 
     # Update the button size to fit screen size
     def update_button_size(self):
